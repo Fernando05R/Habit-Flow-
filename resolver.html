@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resolver examen · Habit Flow</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/flashcards.css">
+  <link rel="stylesheet" href="css/cuestionarios.css">
+</head>
+<body>
+  <header id="barra"></header>
+
+  <main class="pagina">
+    <div id="no-encontrado" hidden>
+      <h1>No encontramos ese examen</h1>
+      <p class="pagina__intro">Puede que se haya eliminado, que no sea tuyo o que no tenga preguntas.</p>
+      <a class="boton boton--auto" href="cuestionarios.html">Ir a mis exámenes</a>
+    </div>
+
+    <section id="pregunta-vista" class="resolver" hidden>
+      <p><a class="enlace" id="salir" href="cuestionarios.html">← Salir (el intento no se guarda)</a></p>
+      <p id="aviso-saltadas" class="aviso" hidden></p>
+      <p id="progreso-texto" class="contador"></p>
+      <div class="progreso"><div class="progreso__barra" id="barra-progreso"></div></div>
+
+      <div id="crono" class="crono" hidden>
+        <div class="crono__reloj">
+          <span class="crono__num" id="crono-num">20</span>
+          <span class="crono__seg">seg</span>
+        </div>
+        <div class="crono__barra"><div class="crono__relleno" id="crono-relleno"></div></div>
+        <div class="crono__marcador">Puntos <strong id="crono-puntos">0</strong></div>
+      </div>
+
+      <h1 class="resolver__enunciado" id="enunciado"></h1>
+
+      <div id="bloque-multiple" class="opciones"></div>
+
+      <div id="bloque-abierta" hidden>
+        <label for="resp-abierta" class="contador">Escribe tu respuesta</label>
+        <textarea id="resp-abierta" class="respuesta-abierta" maxlength="1000"></textarea>
+        <button type="button" class="boton boton--auto" id="enviar-abierta">Enviar respuesta</button>
+        <div id="estado-eval" class="estado" role="status"><span class="giro" aria-hidden="true"></span><span>Evaluando tu respuesta…</span></div>
+      </div>
+
+      <div id="retro" class="retro" hidden aria-live="polite">
+        <p class="retro__titulo" id="retro-titulo"></p>
+        <p id="retro-correcta"></p>
+        <p id="retro-explicacion"></p>
+        <div class="retro__acciones" id="autoevaluar" hidden>
+          <button type="button" class="boton boton--auto boton--chico" data-auto="correcta">Sí la acerté</button>
+          <button type="button" class="boton boton--auto boton--chico boton--contorno" data-auto="parcial">Casi (0.5)</button>
+          <button type="button" class="boton boton--auto boton--chico boton--contorno" data-auto="incorrecta">No la acerté</button>
+        </div>
+        <div class="retro__acciones">
+          <button type="button" class="boton boton--auto" id="siguiente" hidden>Siguiente</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultado" class="resolver" hidden>
+      <h1 id="res-titulo">Resultado</h1>
+      <p class="nota-final" id="res-nota"></p>
+      <p class="res-puntos" id="res-puntos" hidden></p>
+      <div class="cifras" id="res-cifras"></div>
+      <div class="acciones">
+        <button type="button" class="boton boton--auto" id="reintentar">Intentar de nuevo</button>
+        <a class="boton boton--auto boton--contorno" id="volver-examen" href="cuestionarios.html">Ver examen</a>
+        <a class="boton boton--auto boton--contorno" href="cuestionarios.html">Crear otro examen</a>
+      </div>
+      <h2 class="subtitulo">Revisión</h2>
+      <div id="res-revision" class="intento__detalle"></div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/examenes.js"></script>
+  <script src="js/resolver.js"></script>
+  <script>arrancar(() => iniciarResolver());</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Habit Flow</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+  <header id="barra"></header>
+
+  <main class="pagina">
+    <h1 id="saludo">Hola</h1>
+    <p class="pagina__intro" id="intro-dashboard">Elige cómo quieres estudiar hoy.</p>
+
+    <div class="metodos" id="metodos"></div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/metodos.js"></script>
+  <script>
+    arrancar(() => {
+  pintarMetodos("metodos");
+  const s = obtenerSesion();
+  if (s) document.getElementById("saludo").textContent = "Hola, " + s.nombre;
+  if (s?.invitado) {
+    document.getElementById("intro-dashboard").textContent =
+      "Empieza por Métodos de estudio: ahí puedes crear tu primer mazo de flashcards y probar la IA.";
+  }
+});
+</script>
+</body>
+</html>

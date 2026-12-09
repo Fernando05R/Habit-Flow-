@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · Habit Flow</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="acceso">
+    <div class="acceso__contenedor">
+      <a class="marca" href="index.html">HABIT FLOW</a>
+
+      <section class="tarjeta">
+        <h1>¡Bienvenido de nuevo!</h1>
+        <p class="tarjeta__subtitulo">Continúa construyendo buenos hábitos.</p>
+
+        <div id="mensaje" class="mensaje" role="alert"></div>
+
+        <form id="form-login" method="post" action="login.php" novalidate>
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="email" required>
+            <span class="campo__error" data-error-para="correo"></span>
+          </div>
+
+          <div class="campo">
+            <label for="contrasena">Contraseña</label>
+            <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
+            <span class="campo__error" data-error-para="contrasena"></span>
+          </div>
+
+          <div class="alinear-derecha">
+            <a class="enlace" href="#" id="olvide">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <button class="boton" type="submit">Iniciar sesión</button>
+        </form>
+
+        <p class="pie-tarjeta">¿No tienes cuenta? <a class="enlace" href="registro.html">Crear cuenta</a></p>
+        <p class="pie-tarjeta" id="pie-prueba" hidden>
+          ¿Solo quieres ver cómo funciona?
+          <button type="button" class="enlace enlace--boton" id="btn-probar">Pruébalo sin cuenta</button>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script>engancharProbar(); engancharDemo();</script>
+  <script>
+  const problema = new URLSearchParams(location.search).get('error');
+  if (problema) {
+    const aviso = document.createElement('p');
+    aviso.textContent = problema;
+    aviso.style.cssText = 'color:#ff2d55;font-size:14px;margin:0 0 12px';
+    document.querySelector('form').prepend(aviso);
+  }
+</script>
+</body>
+</html>

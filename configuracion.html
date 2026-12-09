@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configuración · Habit Flow</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/flashcards.css">
+  <link rel="stylesheet" href="css/perfil.css">
+</head>
+<body>
+  <header id="barra"></header>
+
+  <main class="pagina">
+    <div id="sin-cuenta" hidden>
+      <h1>No encontramos tu cuenta</h1>
+      <p class="pagina__intro">Vuelve a iniciar sesión para abrir tu configuración.</p>
+      <a class="boton boton--auto" href="login.html">Iniciar sesión</a>
+    </div>
+
+    <section id="configuracion" hidden>
+      <h1>Configuración</h1>
+      <p class="pagina__intro">Tu cuenta y tus datos. Para cambiar tu foto o tu escuela, ve a <a class="enlace" href="perfil.html">tu perfil</a>.</p>
+
+      <div class="cfg">
+        <!-- Menú lateral: en celular se convierte en una fila de pestañas -->
+        <nav class="cfg__menu" id="cfg-menu" aria-label="Secciones de configuración">
+          <button class="cfg__opcion" type="button" data-seccion="cuenta" aria-current="page">Cuenta</button>
+          <button class="cfg__opcion" type="button" data-seccion="privacidad">Datos y privacidad</button>
+        </nav>
+
+        <div class="cfg__contenido">
+          <!-- ============ Cuenta ============ -->
+          <div class="cfg__panel" id="panel-cuenta">
+            <h2 class="subtitulo">Correo de acceso</h2>
+            <form id="form-correo" class="tarjeta-ajuste" novalidate>
+              <div id="msg-correo" class="mensaje" role="alert"></div>
+              <p class="cfg__dato">Hoy entras con <strong id="correo-actual"></strong></p>
+              <p class="aviso-cuidado">
+                Con este correo inicias sesión. Habit Flow todavía no puede recuperar contraseñas,
+                así que anota bien el correo nuevo: si lo olvidas junto con tu contraseña, no podrás volver a entrar.
+              </p>
+              <div class="fila-dos">
+                <div class="campo">
+                  <label for="correo-nuevo">Correo nuevo</label>
+                  <input id="correo-nuevo" type="email" autocomplete="email" required>
+                </div>
+                <div class="campo">
+                  <label for="correo-pass">Tu contraseña</label>
+                  <input id="correo-pass" type="password" autocomplete="current-password" required>
+                </div>
+              </div>
+              <button class="boton boton--auto" type="submit">Cambiar correo</button>
+            </form>
+
+            <h2 class="subtitulo">Contraseña</h2>
+            <form id="form-contrasena" class="tarjeta-ajuste" novalidate>
+              <div id="msg-contrasena" class="mensaje" role="alert"></div>
+              <div class="campo">
+                <label for="pass-actual">Contraseña actual</label>
+                <input id="pass-actual" type="password" autocomplete="current-password" required>
+              </div>
+              <div class="fila-dos">
+                <div class="campo">
+                  <label for="pass-nueva">Contraseña nueva</label>
+                  <input id="pass-nueva" type="password" autocomplete="new-password" required>
+                </div>
+                <div class="campo">
+                  <label for="pass-repetir">Repite la nueva</label>
+                  <input id="pass-repetir" type="password" autocomplete="new-password" required>
+                </div>
+              </div>
+              <p class="contador">Mínimo 8 caracteres.</p>
+              <button class="boton boton--auto" type="submit">Cambiar contraseña</button>
+            </form>
+          </div>
+
+          <!-- ============ Datos y privacidad ============ -->
+          <div class="cfg__panel" id="panel-privacidad" hidden>
+            <h2 class="subtitulo">Dónde viven tus datos</h2>
+            <div class="tarjeta-ajuste">
+              <p class="cfg__dato">
+                Todo lo que creas en Habit Flow se guarda en este navegador, en esta computadora.
+                No se sube a ningún servidor. Si borras el historial del navegador o entras en una
+                ventana privada, tu material no estará ahí.
+              </p>
+              <p id="resumen-datos" class="contador"></p>
+            </div>
+
+            <h2 class="subtitulo subtitulo--peligro">Eliminar cuenta</h2>
+            <form id="form-eliminar" class="tarjeta-ajuste tarjeta-ajuste--peligro" novalidate>
+              <div id="msg-eliminar" class="mensaje" role="alert"></div>
+              <p class="aviso-peligro">
+                Se borra tu cuenta y <strong>todos tus mazos y exámenes</strong>. Esto no se puede deshacer:
+                no hay papelera ni forma de recuperarlos.
+              </p>
+              <p id="resumen-borrado" class="contador"></p>
+              <div class="fila-dos">
+                <div class="campo">
+                  <label for="eliminar-pass">Tu contraseña</label>
+                  <input id="eliminar-pass" type="password" autocomplete="current-password" required>
+                </div>
+                <div class="campo">
+                  <label for="eliminar-palabra">Escribe <strong>ELIMINAR</strong> para confirmar</label>
+                  <input id="eliminar-palabra" type="text" autocomplete="off" spellcheck="false" placeholder="ELIMINAR" required>
+                </div>
+              </div>
+              <button class="boton boton--auto boton--peligro" id="btn-eliminar" type="submit" disabled>Eliminar mi cuenta para siempre</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mazos.js"></script>
+  <script src="js/examenes.js"></script>
+  <script src="js/configuracion.js"></script>
+  <script>arrancar(() => iniciarConfiguracion());</script>
+</body>
+</html>

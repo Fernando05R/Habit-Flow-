@@ -1,0 +1,143 @@
+/* ===== Habit Flow · portada ===== */
+
+/* ---------- Trazo común de las ilustraciones ---------- */
+.t-linea, .t-acento, .t-gris, .t-linea-corta, .t-relleno, .t-acento-relleno {
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.t-linea, .t-linea-corta, .t-gris { fill: none; stroke: var(--texto); stroke-width: 5; }
+.t-gris { stroke: var(--texto-suave); stroke-width: 4; opacity: 0.5; }
+.t-acento { fill: none; stroke: var(--rosa); stroke-width: 5; }
+.t-relleno { fill: var(--superficie); stroke: var(--texto); stroke-width: 5; }
+.t-acento-relleno { fill: var(--rosa); stroke: none; }
+
+/* ---------- Portada ---------- */
+.hero { padding: 72px 20px 88px; }
+.hero__interior {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 56px; align-items: center;
+}
+.hero__titulo {
+  margin: 0 0 20px;
+  font-size: clamp(2.2rem, 5.2vw, 3.7rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+.hero__entrada { margin: 0 0 28px; max-width: 46ch; font-size: 1.08rem; color: var(--texto-suave); }
+.hero__botones { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero__nota { margin: 16px 0 0; font-size: 0.85rem; color: var(--texto-suave); }
+
+/* ---------- El mazo que se puede voltear ---------- */
+.hero__demo { display: grid; justify-items: center; gap: 18px; }
+.mazo-demo { position: relative; width: 100%; max-width: 380px; aspect-ratio: 7 / 5; margin-bottom: 30px; }
+.mazo-demo__fondo {
+  position: absolute; inset: 0; border-radius: 22px;
+  background: var(--superficie); box-shadow: var(--sombra);
+}
+.mazo-demo__fondo--dos { transform: rotate(-4deg) translateY(10px); opacity: 0.75; }
+.mazo-demo__fondo--tres { transform: rotate(-8deg) translateY(20px); opacity: 0.45; }
+
+.tarjeta-demo {
+  position: absolute; inset: 0; padding: 0; border: 0; background: none;
+  font: inherit; color: inherit; cursor: pointer; perspective: 1200px;
+}
+.tarjeta-demo:focus-visible { outline: 3px solid rgba(10, 132, 255, 0.5); outline-offset: 6px; border-radius: 22px; }
+.tarjeta-demo__interior {
+  position: relative; display: block; width: 100%; height: 100%;
+  transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.tarjeta-demo[aria-pressed="true"] .tarjeta-demo__interior { transform: rotateY(180deg); }
+.tarjeta-demo__cara {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px;
+  padding: 30px; border-radius: 22px; text-align: left;
+  backface-visibility: hidden; box-shadow: var(--sombra);
+}
+.tarjeta-demo__cara--frente { background: var(--azul-suave); }
+.tarjeta-demo__cara--dorso { background: var(--superficie); border: 3px solid var(--azul-suave); transform: rotateY(180deg); }
+.tarjeta-demo__etiqueta { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; color: var(--texto-suave); }
+.tarjeta-demo__texto { font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 600; line-height: 1.3; }
+.hero__pista { margin: 0; font-size: 0.85rem; color: var(--texto-suave); }
+
+/* ---------- Secciones ---------- */
+.seccion { padding: 76px 20px; background: var(--fondo); border-top: 1px solid var(--borde); }
+.seccion--clara { background: var(--superficie); }
+.contenido { max-width: 1100px; margin: 0 auto; }
+/* landing.css trae .seccion h2 { text-align: center }, que gana por especificidad:
+   por eso este selector lleva .seccion delante. */
+.seccion .seccion__titulo {
+  margin: 0 0 14px; font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  letter-spacing: -0.02em; font-weight: 800; max-width: 20ch; text-align: left;
+}
+.seccion__entrada { margin: 0 0 40px; max-width: 58ch; color: var(--texto-suave); }
+
+/* ---------- Tres pasos ---------- */
+.pasos { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.paso { position: relative; }
+/* la línea une los pasos para que se lean como una secuencia */
+.paso:not(:last-child)::after {
+  content: ""; position: absolute; top: 44px; left: calc(50% + 56px); right: calc(-50% + 56px);
+  border-top: 2px dashed var(--borde);
+}
+.paso__dibujo {
+  width: 88px; height: 88px; display: grid; place-items: center; margin-bottom: 18px;
+  background: var(--fondo); border-radius: 24px;
+}
+.seccion--clara .paso__dibujo { background: #f2f2f7; }
+.paso__dibujo svg { width: 60px; height: 60px; }
+.paso h3 { margin: 0 0 6px; font-size: 1.1rem; }
+.paso p { margin: 0; color: var(--texto-suave); font-size: 0.95rem; max-width: 34ch; }
+
+/* ---------- Cuatro formas ---------- */
+.formas { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; }
+.forma {
+  background: var(--superficie); border-radius: var(--radio-tarjeta);
+  padding: 24px 22px 26px; box-shadow: var(--sombra);
+}
+.forma__dibujo { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 22px; margin-bottom: 16px; }
+.forma__dibujo svg { width: 48px; height: 48px; }
+.forma__dibujo--azul { background: var(--azul-suave); }
+.forma__dibujo--morado { background: var(--morado-suave); }
+.forma__dibujo--amarillo { background: var(--amarillo-suave); }
+.forma__dibujo--rosa { background: var(--rosa-suave); }
+.forma h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.forma p { margin: 0; color: var(--texto-suave); font-size: 0.92rem; }
+
+/* ---------- Cierre ---------- */
+.cierre { background: var(--negro); color: #fff; padding: 84px 20px; }
+.cierre__interior { text-align: center; display: grid; justify-items: center; }
+.cierre__titulo { margin: 0 0 12px; font-size: clamp(1.5rem, 3.4vw, 2.2rem); letter-spacing: -0.02em; max-width: 22ch; }
+.cierre__texto { margin: 0 0 28px; max-width: 48ch; color: rgba(255, 255, 255, 0.72); }
+.cierre .hero__botones { justify-content: center; }
+.boton--claro { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+.boton--claro:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* ---------- Pie ---------- */
+.pie { background: var(--negro); color: rgba(255, 255, 255, 0.6); padding: 28px 20px 40px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.pie__interior { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.pie .marca { color: #fff; font-size: 0.95rem; }
+.pie__texto { font-size: 0.82rem; max-width: 52ch; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .hero__interior { grid-template-columns: 1fr; gap: 44px; }
+  .hero { padding: 48px 20px 64px; }
+  .pasos { grid-template-columns: 1fr; gap: 28px; }
+  .paso:not(:last-child)::after { display: none; }
+  .formas { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .formas { grid-template-columns: 1fr; }
+  .hero__botones .boton { width: 100%; }
+  .tarjeta-demo__cara { padding: 22px; }
+  .pie__interior { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta-demo__interior { transition: none; }
+}
+
+/* La entrada de una sección centrada bajo su título */
+.seccion .seccion__entrada--centro { margin-inline: auto; text-align: center; }
+.forma__dibujo--verde { background: #d9f0e0; }
+.forma__dibujo--morado { background: #f0e9fb; }
+.forma__dibujo--ambar { background: #fdf0dc; }

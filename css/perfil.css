@@ -1,0 +1,87 @@
+/* ===== Habit Flow · perfil y configuración =====
+   El avatar base y el menú de la cuenta están en landing.css: la barra sale en
+   todas las páginas y casi ninguna carga esta hoja. */
+
+/* ---------- Portada del perfil ---------- */
+.perfil__portada {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px;
+  background: var(--superficie); border-radius: var(--radio-tarjeta); box-shadow: var(--sombra);
+  padding: 26px 28px; margin-bottom: 14px;
+}
+.perfil__foto { display: grid; justify-items: center; gap: 8px; }
+.avatar--grande { width: 104px; height: 104px; font-size: 2.3rem; }
+.perfil__cambiar-foto {
+  font: inherit; font-size: 0.8rem; color: var(--texto);
+  background: var(--fondo); border: 1px solid var(--borde);
+  border-radius: var(--radio-boton); padding: 5px 14px; cursor: pointer;
+}
+.perfil__cambiar-foto:hover { border-color: var(--rosa); color: var(--rosa); }
+.perfil__quitar-foto { color: var(--texto-suave); font-size: 0.78rem; }
+.perfil__quitar-foto:hover { color: var(--error); }
+
+.perfil__identidad { min-width: 0; }
+.perfil__identidad h1 { margin: 0 0 4px; overflow-wrap: anywhere; }
+.perfil__correo { margin: 0; color: var(--texto-suave); font-size: 0.92rem; overflow-wrap: anywhere; }
+.perfil__estudios { margin: 10px 0 0; font-weight: 600; font-size: 0.92rem; }
+.perfil__institucion { margin: 2px 0 0; color: var(--texto-suave); font-size: 0.88rem; }
+.perfil__ajustes { align-self: start; }
+.perfil__nota { margin: 6px 0 0; color: var(--texto-suave); font-size: 0.85rem; }
+
+/* ---------- Actividad ---------- */
+.estadisticas { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px; margin-bottom: 40px; }
+.estadistica {
+  background: var(--superficie); border-radius: 16px; box-shadow: var(--sombra);
+  padding: 16px; text-align: center; display: grid; gap: 2px;
+}
+.estadistica strong { font-size: 1.8rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.estadistica span { font-size: 0.78rem; color: var(--texto-suave); }
+
+/* ---------- Tarjetas de ajuste ---------- */
+.tarjeta-ajuste {
+  background: var(--superficie); border-radius: var(--radio-tarjeta); box-shadow: var(--sombra);
+  padding: 22px; margin-bottom: 36px; max-width: 680px; display: grid; gap: 14px;
+}
+.tarjeta-ajuste .campo { margin: 0; }
+.tarjeta-ajuste .boton { justify-self: start; }
+.tarjeta-ajuste .fila-dos { margin: 0; }
+.tarjeta-ajuste--peligro { border: 2px solid var(--error); }
+
+.aviso-cuidado { margin: 0; background: var(--amarillo-suave); border-radius: 12px; padding: 12px 14px; font-size: 0.88rem; }
+.aviso-peligro { margin: 0; background: var(--rosa-suave); border-radius: 12px; padding: 12px 14px; font-size: 0.88rem; }
+.boton--peligro { background: var(--error); }
+.boton--peligro:hover { background: #c81e13; }
+.boton--peligro:disabled { background: var(--fondo); color: var(--texto-suave); border: 1px solid var(--borde); cursor: not-allowed; }
+
+/* ---------- Configuración ---------- */
+.cfg { display: grid; grid-template-columns: 200px 1fr; gap: 32px; align-items: start; margin-top: 28px; }
+.cfg__menu { display: grid; gap: 4px; position: sticky; top: 20px; }
+.cfg__opcion {
+  font: inherit; font-size: 0.92rem; text-align: left; color: var(--texto-suave);
+  background: none; border: 0; border-left: 3px solid transparent;
+  padding: 10px 14px; border-radius: 0 10px 10px 0; cursor: pointer;
+}
+.cfg__opcion:hover { color: var(--texto); background: var(--superficie); }
+.cfg__opcion--activa { color: var(--rosa); border-left-color: var(--rosa); background: var(--superficie); font-weight: 600; }
+.cfg__contenido { min-width: 0; }
+.cfg__dato { margin: 0; font-size: 0.9rem; }
+.subtitulo--peligro { color: var(--error); }
+
+@media (max-width: 760px) {
+  .cfg { grid-template-columns: 1fr; gap: 18px; }
+  .cfg__menu {
+    position: static; grid-auto-flow: column; justify-content: start; gap: 8px;
+    overflow-x: auto; border-bottom: 1px solid var(--borde); padding-bottom: 2px;
+  }
+  .cfg__opcion { white-space: nowrap; border-left: 0; border-bottom: 3px solid transparent; border-radius: 10px 10px 0 0; }
+  .cfg__opcion--activa { border-left: 0; border-bottom-color: var(--rosa); }
+}
+
+@media (max-width: 620px) {
+  /* en una columna: con el avatar al lado, un nombre largo se parte en dos renglones */
+  .perfil__portada { grid-template-columns: 1fr; justify-items: start; padding: 20px; gap: 14px; }
+  .perfil__portada h1 { font-size: 1.5rem; }
+  .perfil__foto { justify-items: start; }
+  .perfil__ajustes { justify-self: start; }
+  .avatar--grande { width: 72px; height: 72px; font-size: 1.6rem; }
+  .estadisticas { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+}

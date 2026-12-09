@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Sopa de letras | Habit Flow</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/sopa.css">
+</head>
+
+<body>
+
+    <header id="barra"></header>
+
+    <main class="pagina">
+
+        <!-- ===== Mis sopas ===== -->
+        <section id="vista-lista">
+
+            <p><a class="enlace" href="metodos.html">← Métodos de estudio</a></p>
+
+            <h1>Sopa de letras</h1>
+
+            <p class="pagina__intro">
+                Encuentra las palabras clave del tema. En Medio y Difícil tendrás
+                que saber qué palabra buscar a partir de su definición, y habrá
+                palabras trampa escondidas.
+            </p>
+
+            <div class="sopa-botones">
+                <button type="button" class="boton boton--auto" id="btn-crear-ia">Crear con IA</button>
+                <button type="button" class="boton boton--auto boton--contorno" id="btn-crear-mano">Crear a mano</button>
+            </div>
+
+            <h2 class="sopa-subtitulo">Mis sopas</h2>
+
+            <p id="aviso-lista" class="sopa-aviso" role="status" hidden></p>
+
+            <div id="lista-sopas" class="sopa-lista"></div>
+
+        </section>
+
+        <!-- ===== Crear con IA ===== -->
+        <section id="vista-crear" hidden>
+
+            <p><button type="button" class="enlace enlace--boton" data-volver>← Mis sopas</button></p>
+
+            <h1>Crear sopa con IA</h1>
+
+            <p class="pagina__intro">
+                La IA propone las palabras, sus definiciones y las trampas.
+                Antes de guardar podrás revisarlas y cambiar lo que quieras.
+            </p>
+
+            <form id="sopa-form" class="sopa-panel" novalidate>
+
+                <label>
+                    Tema de estudio
+                    <input id="tema" maxlength="100" placeholder="Ej. Estructuras de datos" required>
+                </label>
+
+                <label>
+                    Material de apoyo (opcional)
+                    <textarea id="material" maxlength="15000" rows="4" placeholder="Escribe tus apuntes aquí"></textarea>
+                </label>
+
+                <label>
+                    Subir documento (opcional)
+                    <input id="archivo" type="file" accept=".pdf,.docx,.txt,.md">
+                </label>
+
+                <label>
+                    Nivel de dificultad
+                    <select id="nivel">
+                        <option value="facil">Fácil · 6 palabras a la vista</option>
+                        <option value="media" selected>Medio · 4 palabras, 4 definiciones y 2 trampas</option>
+                        <option value="dificil">Difícil · 10 definiciones y 4 trampas</option>
+                    </select>
+                </label>
+
+                <button type="submit" class="boton boton--auto" id="generar">Generar con IA</button>
+
+            </form>
+
+            <p id="estado" role="status"></p>
+
+        </section>
+
+        <!-- ===== Editor: revisar, cambiar y guardar ===== -->
+        <section id="vista-editor" hidden>
+
+            <p><button type="button" class="enlace enlace--boton" data-volver>← Mis sopas</button></p>
+
+            <h1 id="editor-titulo">Revisa tu sopa</h1>
+
+            <div class="sopa-panel">
+
+                <p id="editor-aviso" class="sopa-aviso" role="status" hidden></p>
+
+                <div class="sopa-dos">
+                    <label>
+                        Nombre de la sopa
+                        <input id="editor-nombre" maxlength="60">
+                    </label>
+                    <label>
+                        Nivel
+                        <select id="editor-nivel">
+                            <option value="facil">Fácil</option>
+                            <option value="media">Medio</option>
+                            <option value="dificil">Difícil</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label>
+                    Tema
+                    <input id="editor-tema" maxlength="100">
+                </label>
+
+                <p class="sopa-resumen" id="editor-resumen"></p>
+
+                <div id="editor-filas" class="sopa-editor"></div>
+
+                <div class="sopa-botones">
+                    <button type="button" class="boton boton--auto boton--contorno boton--chico" id="agregar-respuesta">+ Respuesta</button>
+                    <button type="button" class="boton boton--auto boton--contorno boton--chico" id="agregar-trampa">+ Trampa</button>
+                    <button type="button" class="boton boton--auto boton--contorno boton--chico" id="completar-ia">Completar con IA</button>
+                </div>
+
+                <ul id="editor-errores" class="sopa-errores" aria-live="polite"></ul>
+
+                <div class="sopa-acciones">
+                    <button type="button" class="boton boton--auto boton--contorno" id="editor-cancelar">Cancelar</button>
+                    <span class="sopa-botones">
+                        <button type="button" class="boton boton--auto boton--contorno" id="editor-guardar">Guardar</button>
+                        <button type="button" class="boton boton--auto" id="editor-jugar">Guardar y jugar</button>
+                    </span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ===== Juego ===== -->
+        <section id="vista-juego" hidden>
+
+            <p><button type="button" class="enlace enlace--boton" data-volver>← Mis sopas</button></p>
+
+            <h1 id="titulo-juego"></h1>
+            <p class="pagina__intro" id="juego-nivel"></p>
+
+            <div class="sopa-panel">
+
+                <div class="sopa-marcador">
+                    <strong id="conteo"></strong>
+                    <strong id="tiempo">00:00</strong>
+                </div>
+
+                <progress id="avance" value="0" max="1"></progress>
+
+                <p id="instruccion"></p>
+
+                <div id="tablero" aria-label="Cuadrícula de letras"></div>
+
+                <div id="bloque-palabras">
+                    <h3>Busca estas palabras</h3>
+                    <ul id="palabras"></ul>
+                </div>
+
+                <div id="bloque-conceptos">
+                    <h3>Encuentra el concepto</h3>
+                    <ol id="conceptos" class="sopa-conceptos"></ol>
+                </div>
+
+                <div id="bloque-marcas">
+                    <h3>Tus marcas</h3>
+                    <ul id="marcas" class="sopa-marcas"></ul>
+                </div>
+
+                <p id="mensaje" role="status"></p>
+
+                <div class="sopa-acciones" id="acciones-juego">
+                    <button type="button" class="boton boton--auto" id="pista">Pista</button>
+                    <span class="sopa-botones">
+                        <button type="button" class="boton boton--auto boton--contorno" id="reiniciar">Reiniciar partida</button>
+                        <button type="button" class="boton boton--auto" id="terminar">Terminar y revisar</button>
+                    </span>
+                </div>
+
+                <section id="resultados" class="sopa-resultados" hidden>
+                    <h2>Resultado</h2>
+                    <p id="resultado-resumen" class="sopa-resumen"></p>
+                    <h3>Repaso</h3>
+                    <ul id="resultado-lista" class="sopa-repaso"></ul>
+                    <p id="resultado-trampas" class="sopa-resumen"></p>
+                    <div class="sopa-acciones">
+                        <button type="button" class="boton boton--auto boton--contorno" data-volver>Mis sopas</button>
+                        <button type="button" class="boton boton--auto" id="otra-vez">Jugar otra vez</button>
+                    </div>
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/sopa.js"></script>
+
+    <script>arrancar(iniciarSopa);</script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/php/sesion.php';
+
+sesionSalir();
+header('Location: index.html');
+exit;

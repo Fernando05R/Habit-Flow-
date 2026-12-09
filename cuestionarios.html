@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuestionarios · Habit Flow</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/flashcards.css">
+  <link rel="stylesheet" href="css/cuestionarios.css">
+</head>
+<body>
+  <header id="barra"></header>
+
+  <main class="pagina">
+    <h1>Cuestionarios</h1>
+    <p class="pagina__intro">Crea exámenes de práctica con preguntas de opción múltiple y abiertas. Cada vez que uno se resuelve queda guardado como un intento.</p>
+
+    <div class="acciones">
+      <button class="boton boton--auto" id="btn-ia" type="button">Crear con IA</button>
+      <button class="boton boton--auto boton--contorno" id="btn-manual" type="button">Crear manualmente</button>
+    </div>
+
+    <h2 class="subtitulo">Mis exámenes</h2>
+    <div id="examenes" class="mazos"></div>
+  </main>
+
+  <!-- Nuevo examen (manual) -->
+  <dialog id="dlg-examen" class="modal" aria-labelledby="titulo-examen">
+    <form id="form-examen" novalidate>
+      <div class="modal__cabecera">
+        <h2 id="titulo-examen">Nuevo examen</h2>
+        <button type="button" class="modal__cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      </div>
+      <div id="mensaje-examen" class="mensaje" role="alert"></div>
+      <div class="campo">
+        <label for="nombre-examen">Nombre del examen</label>
+        <input id="nombre-examen" type="text" maxlength="60" placeholder="Ejemplo: Examen de redes" autocomplete="off" required>
+      </div>
+      <div class="modal__acciones">
+        <button type="button" class="boton boton--auto boton--contorno" data-cerrar>Cancelar</button>
+        <button type="submit" class="boton boton--auto">Crear examen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Crear con IA -->
+  <dialog id="dlg-ia" class="modal modal--ancho" aria-labelledby="titulo-ia">
+    <div class="modal__cabecera">
+      <h2 id="titulo-ia">Crear examen con IA</h2>
+      <button type="button" class="modal__cerrar" data-cerrar aria-label="Cerrar">✕</button>
+    </div>
+    <div id="mensaje-ia" class="mensaje" role="alert"></div>
+
+    <form id="form-ia" novalidate>
+      <div class="campo">
+        <label for="ia-tema">Tema de estudio</label>
+        <input id="ia-tema" type="text" maxlength="100" placeholder="Ejemplo: HTML y CSS" autocomplete="off" required>
+      </div>
+      <div class="fila-dos">
+        <div class="campo">
+          <label for="ia-cantidad">Cantidad de preguntas</label>
+          <select id="ia-cantidad">
+            <option value="10">10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+            <option value="25">25</option>
+            <option value="otra">Personalizada…</option>
+          </select>
+        </div>
+        <div class="campo" id="campo-otra" hidden>
+          <label for="ia-otra">Número de preguntas (1 a 25)</label>
+          <input id="ia-otra" type="number" min="1" max="25" step="1" value="9">
+        </div>
+      </div>
+      <div class="fila-dos">
+        <div class="campo">
+          <label for="ia-tipo">Tipo de preguntas</label>
+          <select id="ia-tipo">
+            <option value="mixto">Mezcla (opción múltiple y abiertas)</option>
+            <option value="multiple">Solo opción múltiple</option>
+            <option value="abiertas">Solo abiertas</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="ia-nombre">Nombre del examen <span class="opcional">(opcional)</span></label>
+          <input id="ia-nombre" type="text" maxlength="60" autocomplete="off" placeholder="El mismo que el tema">
+        </div>
+      </div>
+      <fieldset class="material">
+        <legend>Material de apoyo (opcional)</legend>
+        <p class="contador">Si pegas tus apuntes o subes un archivo, la IA hará las preguntas <strong>con ese contenido</strong> en lugar de con lo que ella sepa del tema.</p>
+        <div class="campo">
+          <label for="ia-material">Pega aquí tus apuntes, definiciones o el texto de la maestra</label>
+          <textarea id="ia-material" rows="5" maxlength="15000" placeholder="Capa de red: se encarga del direccionamiento lógico…"></textarea>
+        </div>
+        <div class="campo">
+          <label for="ia-archivo">O sube un archivo (.txt, .md, .pdf, .docx)</label>
+          <input id="ia-archivo" type="file" accept=".txt,.md,.pdf,.docx">
+        </div>
+        <div id="ia-archivo-estado" class="archivo" role="status" hidden></div>
+        <p class="contador" id="ia-cuenta"></p>
+      </fieldset>
+
+      <div id="ia-estado" class="estado" role="status">
+        <span class="giro" aria-hidden="true"></span>
+        <span>Generando tu examen… puede tardar unos segundos.</span>
+      </div>
+      <div class="modal__acciones">
+        <button type="button" class="boton boton--auto boton--contorno" data-cerrar>Cancelar</button>
+        <button type="submit" class="boton boton--auto" id="ia-generar">Generar con IA</button>
+      </div>
+    </form>
+
+    <section id="ia-previa" hidden>
+      <p class="pagina__intro" id="ia-resumen"></p>
+      <div id="ia-lista" class="previa"></div>
+      <div class="modal__acciones">
+        <button type="button" class="boton boton--auto boton--contorno" id="ia-volver">Volver</button>
+        <button type="button" class="boton boton--auto" id="ia-confirmar">Confirmar y crear examen</button>
+      </div>
+    </section>
+  </dialog>
+
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/examenes.js"></script>
+  <script src="js/vacios.js"></script>
+  <script src="js/cuestionarios.js"></script>
+  <script>arrancar(() => iniciarCuestionarios());</script>
+</body>
+</html>

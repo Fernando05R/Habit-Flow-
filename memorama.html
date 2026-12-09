@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Memorama | Habit Flow</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/memorama.css">
+</head>
+
+<body>
+
+  <header id="barra"></header>
+
+  <main class="pagina">
+
+    <!-- Paso 1: pedir el tema. Al generar, esta parte se esconde. -->
+    <section id="configuracion">
+
+      <p><a class="enlace" href="metodos.html">← Métodos de estudio</a></p>
+
+      <h1>Memorama</h1>
+
+      <p class="pagina__intro">
+        Empareja cada concepto con su definición. Sirve para que se te queden
+        los términos del tema y lo que significa cada uno.
+      </p>
+
+      <form id="memo-form" class="memo-panel">
+
+        <label>
+          Tema de estudio
+          <input id="tema" maxlength="100" placeholder="Ej. Estructuras de datos" required>
+        </label>
+
+        <label>
+          Material de apoyo (opcional)
+          <textarea id="material" maxlength="15000" rows="4" placeholder="Escribe tus apuntes aquí"></textarea>
+        </label>
+
+        <label>
+          Subir documento (opcional)
+          <input id="archivo" type="file" accept=".pdf,.docx,.txt,.md">
+        </label>
+
+        <label>
+          Nivel de dificultad
+          <select id="nivel">
+            <option value="facil">Fácil · 4 parejas</option>
+            <option value="media" selected>Medio · 6 parejas</option>
+            <option value="dificil">Difícil · 8 parejas</option>
+          </select>
+        </label>
+
+        <button type="submit" class="boton boton--auto" id="generar">Generar con IA</button>
+
+      </form>
+
+      <p id="estado" role="status"></p>
+
+    </section>
+
+    <!-- Paso 2: solo el juego -->
+    <section id="juego" hidden>
+
+      <p><button type="button" class="enlace enlace--boton" id="cambiar-tema">← Cambiar tema</button></p>
+
+      <h1 id="titulo-juego"></h1>
+
+      <div class="memo-panel">
+
+        <div class="memo-marcador">
+          <div class="memo-dato">
+            <span class="memo-dato__nombre">Intentos</span>
+            <strong id="intentos">0</strong>
+          </div>
+          <div class="memo-dato">
+            <span class="memo-dato__nombre">Parejas</span>
+            <strong><span id="aciertos">0</span> / <span id="total-pares">0</span></strong>
+          </div>
+          <div class="memo-dato">
+            <span class="memo-dato__nombre">Tiempo</span>
+            <strong id="tiempo">00:00</strong>
+          </div>
+        </div>
+
+        <p class="memo-instruccion">
+          Voltea dos cartas: una con el concepto y otra con su definición.
+        </p>
+
+        <div id="tablero-memo" class="memo-tablero"></div>
+
+        <p id="mensaje" role="status"></p>
+
+        <div class="memo-acciones">
+          <button type="button" class="boton boton--auto" id="ayuda">Ayuda visual: apagada</button>
+          <button type="button" class="boton boton--auto boton--contorno" id="reiniciar">Reiniciar partida</button>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <dialog id="dlg-fin" class="modal memo-fin">
+    <h2 class="memo-fin__titulo">¡Completaste el memorama!</h2>
+    <p class="memo-fin__texto" id="mensaje-final"></p>
+    <div class="modal__acciones">
+      <button type="button" class="boton boton--auto boton--contorno" id="otro-tema">Cambiar tema</button>
+      <button type="button" class="boton boton--auto" id="otra-vez">Jugar de nuevo</button>
+    </div>
+  </dialog>
+
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/memorama.js"></script>
+
+  <script>
+    arrancar(iniciarMemorama);
+  </script>
+
+</body>
+</html>

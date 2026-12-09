@@ -1,0 +1,291 @@
+/* ===== Habit Flow · barra, portada y métodos de estudio ===== */
+.boton--auto { width: auto; padding: 10px 22px; }
+.boton--contorno { color: var(--texto); background: transparent; border: 1px solid var(--texto); }
+.boton--contorno:hover { background: rgba(0, 0, 0, 0.06); }
+.boton--negro { background: var(--negro); }
+.boton--negro:hover { background: #333; }
+.boton--chico { padding: 8px 18px; font-size: 0.875rem; }
+
+/* Barra superior */
+.barra {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(242, 242, 247, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--borde);
+}
+.barra__interior {
+  max-width: 1100px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+}
+.barra__enlaces { display: flex; gap: 20px; flex: 1; flex-wrap: wrap; }
+.barra__enlaces a { color: var(--texto); text-decoration: none; font-size: 0.9rem; }
+.barra__enlaces a:hover, .barra__enlaces a[aria-current="page"] { color: var(--rosa); }
+/* una sección en construcción se ve atenuada y lo dice al pasar el cursor */
+.barra__acciones { display: flex; align-items: center; gap: 10px; }
+
+/* ---------- Avatar ----------
+   La base vive aquí y no en perfil.css porque la barra sale en TODAS las
+   páginas y casi ninguna carga perfil.css. */
+.avatar {
+  width: 84px; height: 84px; flex: none; display: grid; place-items: center; overflow: hidden;
+  font-size: 1.9rem; font-weight: 800; color: #fff; letter-spacing: 0.02em;
+  background: var(--rosa); border-radius: 50%; box-shadow: var(--sombra);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar--foto { background: var(--borde); }
+.avatar--barra { width: 32px; height: 32px; font-size: 0.8rem; box-shadow: none; }
+
+/* ---------- Menú de la cuenta ---------- */
+.menu-usuario { position: relative; }
+.barra__usuario {
+  display: flex; align-items: center; gap: 8px;
+  font: inherit; font-size: 0.9rem; color: var(--texto);
+  background: none; border: 0; padding: 4px 6px; border-radius: var(--radio-boton); cursor: pointer;
+}
+.barra__usuario:hover { background: var(--fondo); }
+.barra__nombre { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-usuario__flecha { width: 14px; height: 14px; color: var(--texto-suave); transition: transform 0.15s ease; }
+.barra__usuario[aria-expanded="true"] .menu-usuario__flecha { transform: rotate(180deg); }
+
+.menu-usuario__lista {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 30;
+  min-width: 190px; padding: 6px; display: grid;
+  background: var(--superficie); border: 1px solid var(--borde);
+  border-radius: 14px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+}
+.menu-usuario__opcion {
+  font: inherit; font-size: 0.9rem; text-align: left; text-decoration: none; color: var(--texto);
+  background: none; border: 0; padding: 10px 12px; border-radius: 10px; cursor: pointer;
+}
+.menu-usuario__opcion:hover { background: var(--fondo); }
+.menu-usuario__opcion--salir { color: var(--error); border-top: 1px solid var(--borde); border-radius: 0 0 10px 10px; margin-top: 4px; }
+
+/* Portada */
+.portada { background: var(--superficie); text-align: center; padding: 96px 20px 88px; }
+.portada h1 {
+  margin: 0 auto 20px; max-width: 760px;
+  font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.2; font-weight: 800;
+}
+.portada p { margin: 0 auto 32px; max-width: 520px; color: var(--texto); }
+.portada__botones { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* Herramientas */
+.seccion { background: var(--superficie); border-top: 1px solid var(--borde); padding: 56px 20px 72px; }
+.seccion__interior { max-width: 1100px; margin: 0 auto; }
+.seccion h2 { margin: 0 0 32px; text-align: center; font-size: 1.5rem; font-weight: 800; }
+
+/* Páginas internas */
+.pagina { max-width: 1100px; margin: 0 auto; padding: 40px 20px 72px; }
+.pagina h1 { margin: 0 0 8px; font-size: 1.8rem; }
+.pagina__intro { margin: 0 0 32px; color: var(--texto-suave); }
+
+@media (max-width: 560px) {
+  .portada { padding: 64px 20px; }
+}
+
+/* ===== Modo de prueba (invitado) ===== */
+.franja-prueba {
+  display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
+  padding: 10px 20px; background: var(--negro); color: #fff; font-size: 0.88rem; text-align: center;
+}
+.franja-prueba .boton { background: var(--rosa); }
+/* Invitación a registrarse */
+.muro { max-width: 460px; text-align: center; }
+.muro__titulo { margin: 0 0 12px; font-size: 1.3rem; }
+.muro__texto { margin: 0 0 10px; color: var(--texto); }
+.muro__nota { margin: 0; font-size: 0.85rem; color: var(--texto-suave); }
+.muro .modal__acciones { justify-content: center; }
+.muro__pie { margin: 14px 0 0; font-size: 0.85rem; color: var(--texto-suave); }
+
+/* ===== Tarjetas de los métodos de estudio =====
+   Las pinta js/metodos.js. Las usan la portada, Métodos de estudio y el Dashboard.
+   Cada método trae su color en dos variables, así el resto de las reglas no
+   necesita saber de qué método se trata. */
+.metodos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.metodo--azul  { --tinte: #e8f1ff; --acento: #0a6fd8; }
+.metodo--rosa  { --tinte: #ffe9ec; --acento: var(--rosa); }
+.metodo--verde { --tinte: #e2f4e8; --acento: var(--exito); }
+.metodo--morado { --tinte: #f0e9fb; --acento: #7a3fd4; }
+.metodo--ambar  { --tinte: #fdf0dc; --acento: #a56400; }
+
+.metodo {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.metodo:hover { transform: translateY(-3px); box-shadow: var(--sombra); }
+.metodo:focus-visible { outline: 3px solid rgba(10, 132, 255, 0.5); outline-offset: 3px; }
+
+.metodo__cuerpo { padding: 20px 22px 24px; }
+.metodo h3 { margin: 12px 0 8px; font-size: 1.3rem; font-weight: 800; }
+.metodo p { margin: 0 0 16px; font-size: 0.9375rem; color: var(--texto-suave); }
+
+.metodo__ia {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--acento);
+  background: var(--tinte);
+  border-radius: var(--radio-boton);
+}
+
+.metodo__ir { font-size: 0.9375rem; font-weight: 700; color: var(--acento); }
+.metodo__ir::after { content: " →"; }
+
+/* ---------- La muestra de arriba: una miniatura de cómo se ve el método ---------- */
+.metodo__muestra {
+  display: grid;
+  place-items: center;
+  padding: 24px 22px;
+  height: 250px;          /* fija, para que los tres paneles queden parejos */
+  overflow: hidden;
+  background: var(--tinte);
+}
+
+.muestra {
+  width: 100%;
+  max-width: 250px;
+  padding: 16px;
+  background: var(--superficie);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.muestra__eti {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--acento);
+}
+
+.muestra__titulo {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Flashcards: la tarjeta de enfrente con otra asomándose atrás.
+   El montoncito se dibuja con sombras y no con un elemento extra: una sombra
+   sólida desplazada se pinta detrás de la tarjeta sin tapar su contenido. */
+.muestra--ficha {
+  text-align: center;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.08),
+    -10px 12px 0 -2px rgba(255, 255, 255, 0.75),
+    -10px 12px 0 -1px rgba(0, 0, 0, 0.05);
+}
+.muestra--ficha .muestra__pie {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.6875rem;
+  color: var(--texto-suave);
+}
+
+/* Cuestionarios: el enunciado y tres opciones, una ya respondida bien */
+.muestra__opcion {
+  display: block;
+  margin-top: 7px;
+  padding: 7px 10px;
+  font-size: 0.75rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+.muestra__opcion--ok {
+  font-weight: 700;
+  color: var(--exito);
+  background: #e2f4e8;
+  border-color: var(--exito);
+}
+.muestra__opcion--ok::after { content: " ✓"; }
+
+/* Sopa de letras: una cuadrícula chica con una palabra ya encontrada */
+.muestra--sopa {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.muestra--sopa span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+  background: #fbfbfd;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+}
+.muestra__hallada {
+  color: var(--exito) !important;
+  background: #d9f0e0 !important;
+  border-color: var(--exito) !important;
+}
+
+/* Memorama: dos cartas tapadas y una abierta */
+.muestra--memo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.muestra__carta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  aspect-ratio: 4 / 3;
+  padding: 8px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.muestra__carta--tapada {
+  color: #fff;
+  background: linear-gradient(135deg, var(--acento), #5b2ba8);
+  letter-spacing: 0.08em;
+}
+
+.muestra__carta--abierta {
+  color: var(--texto);
+  background: var(--superficie);
+  border: 2px solid var(--acento);
+}
+
+.muestra__carta--abierta .muestra__eti { margin: 0; font-size: 0.5625rem; }
+
+/* Completa la palabra: la palabra tapada y dos opciones */
+.muestra--completar { text-align: center; }
+
+.muestra__palabra {
+  display: block;
+  margin: 10px 0 14px;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--texto);
+}

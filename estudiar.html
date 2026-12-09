@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estudiar · Habit Flow</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/flashcards.css">
+</head>
+<body>
+  <header id="barra"></header>
+
+  <main class="pagina">
+    <div id="estudio-vacio" hidden>
+      <h1>No hay tarjetas para estudiar</h1>
+      <p class="pagina__intro">El mazo no existe o todavía no tiene tarjetas.</p>
+      <a class="boton boton--auto" href="flashcards.html">Ir a mis mazos</a>
+    </div>
+
+    <section id="estudio" hidden>
+      <div class="estudio__barra">
+        <a class="boton boton--auto boton--contorno boton--chico" id="volver" href="flashcards.html">← Volver al mazo</a>
+        <h1 class="estudio__titulo" id="mazo-nombre"></h1>
+        <button type="button" class="boton boton--auto boton--contorno boton--chico" id="terminar">Terminar</button>
+      </div>
+
+      <p class="estudio__conteo" id="progreso" role="status">Tarjeta 1 de 1</p>
+      <div class="progreso" aria-hidden="true"><div class="progreso__barra" id="barra-progreso"></div></div>
+
+      <div class="estudio__fila">
+        <button type="button" class="flecha" id="anterior" aria-label="Tarjeta anterior">
+          <span aria-hidden="true">‹</span>
+        </button>
+
+        <div class="ficha" id="ficha" role="button" tabindex="0" aria-label="Tarjeta. Presiona para voltearla.">
+          <div class="ficha__interior">
+            <div class="ficha__cara ficha__cara--frente texto-rico" id="cara-frente"></div>
+            <div class="ficha__cara ficha__cara--dorso texto-rico" id="cara-dorso"></div>
+          </div>
+        </div>
+
+        <button type="button" class="flecha" id="siguiente" aria-label="Siguiente tarjeta">
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      <p class="pista" id="pista">Toca la tarjeta o presiona Espacio para ver la respuesta.</p>
+
+      <div class="saber" role="group" aria-label="¿Te la supiste?">
+        <button type="button" class="saber__boton saber__boton--no" id="btn-nosupe" disabled>No la supe</button>
+        <button type="button" class="saber__boton saber__boton--si" id="btn-supe" disabled>Sí la supe</button>
+      </div>
+
+      <div class="acciones acciones--centro">
+        <button type="button" class="boton boton--auto boton--contorno boton--chico" id="revolver">Revolver mazo</button>
+      </div>
+      <p class="pista pista--teclas">Teclado: ← → para moverte · Espacio para voltear · 1 no la supe · 2 sí la supe</p>
+    </section>
+
+    <section id="resumen" hidden>
+      <h1 id="resumen-titulo">¡Sesión terminada!</h1>
+      <p class="pagina__intro" id="resumen-texto"></p>
+      <div class="resumen__cifras" id="resumen-cifras"></div>
+      <div class="acciones">
+        <button type="button" class="boton boton--auto" id="repasar" hidden>Repasar las que no supe</button>
+        <button type="button" class="boton boton--auto boton--contorno" id="otra-vez">Estudiar todo otra vez</button>
+        <a class="boton boton--auto boton--contorno" id="volver-mazo" href="flashcards.html">Volver al mazo</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mazos.js"></script>
+  <script src="js/estudiar.js"></script>
+  <script>arrancar(iniciarEstudio);</script>
+</body>
+</html>

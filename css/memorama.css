@@ -1,0 +1,205 @@
+/* ===== Habit Flow · memorama =====
+   Estructura basada en la versión del equipo, con la paleta del proyecto.
+
+   Todas las clases llevan el prefijo "memo-" a propósito: la versión original
+   usaba nombres como .modal, .carta y .estadisticas, que ya significan otra
+   cosa en este proyecto, además de reglas sueltas para button y select que
+   habrían pintado hasta los botones de la barra de navegación. */
+
+.memo-panel {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: clamp(16px, 3vw, 28px);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra);
+}
+
+/* ---------- Formulario ---------- */
+.memo-panel label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.memo-panel input,
+.memo-panel textarea,
+.memo-panel select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--texto);
+  background: #fbfbfd;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-campo);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.memo-panel textarea { resize: vertical; }
+.memo-panel input::placeholder,
+.memo-panel textarea::placeholder { color: #aeaeb2; }
+
+.memo-panel input:focus,
+.memo-panel textarea:focus,
+.memo-panel select:focus {
+  outline: none;
+  border-color: #0a84ff;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.25);
+}
+
+/* ---------- Marcador ---------- */
+.memo-marcador {
+  display: flex;
+  justify-content: center;
+  gap: clamp(24px, 6vw, 56px);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--borde);
+}
+
+.memo-dato { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+
+.memo-dato__nombre {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.memo-dato strong { font-size: 1.25rem; }
+
+.memo-instruccion {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 0.9375rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- Tablero ---------- */
+.memo-tablero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+  perspective: 1000px;
+}
+
+/* La carta gira sobre su eje: el frente y el reverso son dos caras del mismo
+   elemento, y la de atrás se oculta con backface-visibility. */
+.memo-carta {
+  position: relative;
+  height: 160px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.memo-carta.volteada,
+.memo-carta.acertada { transform: rotateY(180deg); }
+.memo-carta.acertada { cursor: default; }
+.memo-carta:focus-visible { outline: 3px solid rgba(10, 132, 255, 0.6); outline-offset: 3px; border-radius: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .memo-carta { transition: none; }
+}
+
+.memo-cara {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+}
+
+/* Cara tapada: el sello de Habit Flow */
+.memo-cara--frente {
+  color: #fff;
+  background: linear-gradient(135deg, var(--rosa), var(--rosa-oscuro));
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+/* Cara descubierta */
+.memo-cara--reverso {
+  transform: rotateY(180deg);
+  color: var(--texto);
+  background: var(--superficie);
+  border: 2px solid var(--borde);
+  overflow-y: auto;
+}
+
+.memo-carta.acertada .memo-cara--reverso {
+  background: #eef9f1;
+  border-color: var(--exito);
+}
+
+.memo-texto {
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.memo-etiqueta {
+  padding: 3px 10px;
+  border-radius: var(--radio-boton);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.memo-etiqueta--concepto { color: #0a6fd8; background: #e8f1ff; }
+.memo-etiqueta--definicion { color: var(--exito); background: #e2f4e8; }
+
+/* Ayuda visual: distingue por color qué cartas son conceptos y cuáles
+   definiciones, todavía tapadas. Hace el juego más fácil. */
+.memo-tablero--ayuda .memo-carta[data-tipo="concepto"] .memo-cara--frente {
+  background: linear-gradient(135deg, #3d8bfd, #0a6fd8);
+}
+.memo-tablero--ayuda .memo-carta[data-tipo="definicion"] .memo-cara--frente {
+  background: linear-gradient(135deg, #34c06b, var(--exito));
+}
+
+/* ---------- Mensajes y acciones ---------- */
+#mensaje,
+#estado {
+  margin: 14px 0;
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  min-height: 1.2em;
+}
+
+.memo-acciones {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Ventana del final ---------- */
+.memo-fin { max-width: 440px; text-align: center; }
+.memo-fin__titulo { margin: 0 0 12px; font-size: 1.3rem; }
+.memo-fin__texto { margin: 0; color: var(--texto); }
+.memo-fin .modal__acciones { justify-content: center; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  .memo-tablero { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .memo-carta { height: 140px; }
+  .memo-texto { font-size: 0.8125rem; }
+  .memo-acciones button { flex: 1; }
+}

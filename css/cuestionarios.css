@@ -1,0 +1,91 @@
+/* ===== Habit Flow · cuestionarios y exámenes ===== */
+.mazo--examen { gap: 4px; }
+
+/* Formulario de pregunta */
+.pregunta-form { display: grid; gap: 12px; }
+.pregunta-form__campo { display: grid; gap: 4px; font-size: 0.8rem; font-weight: 600; }
+.pregunta-form__campo input, .pregunta-form__campo select, .pregunta-form__campo textarea {
+  width: 100%; padding: 10px 12px; font: inherit; font-weight: 400; font-size: 0.95rem;
+  background: #fff; border: 1px solid var(--borde); border-radius: 10px;
+}
+.pregunta-form__campo textarea { resize: vertical; }
+.pregunta-form__multiple { display: grid; gap: 8px; }
+.opcion-fila { display: flex; align-items: center; gap: 10px; }
+.opcion-fila input[type="radio"] { width: 20px; height: 20px; accent-color: var(--rosa); flex: none; }
+.opcion-fila input[type="text"] {
+  flex: 1; padding: 10px 12px; font: inherit; font-size: 0.95rem;
+  background: #fff; border: 1px solid var(--borde); border-radius: 10px;
+}
+.previa__tarjeta--pregunta { flex-direction: column; align-items: stretch; }
+.previa__cab { display: flex; justify-content: space-between; align-items: center; }
+
+/* Lista de preguntas del examen */
+.preguntas { display: grid; gap: 12px; margin-bottom: 40px; }
+.pregunta-item {
+  background: var(--superficie); border-radius: 16px; box-shadow: var(--sombra);
+  padding: 16px 18px; display: grid; gap: 6px;
+}
+.pregunta-item__tipo { font-size: 0.75rem; font-weight: 700; color: var(--texto-suave); text-transform: uppercase; }
+.pregunta-item strong { overflow-wrap: anywhere; }
+.pregunta-item ul { margin: 0; padding-left: 20px; font-size: 0.9rem; }
+.pregunta-item li.es-correcta { font-weight: 700; color: #1a7f37; }
+.pregunta-item p { margin: 0; font-size: 0.9rem; color: var(--texto-suave); overflow-wrap: anywhere; }
+.pregunta-item__acciones { display: flex; gap: 14px; margin-top: 4px; }
+
+/* Historial */
+.intentos { display: grid; gap: 10px; }
+.intento { background: var(--superficie); border-radius: 16px; box-shadow: var(--sombra); padding: 12px 18px; }
+.intento summary { cursor: pointer; display: flex; gap: 14px; flex-wrap: wrap; align-items: baseline; }
+.intento__nota { font-weight: 800; font-size: 1.1rem; }
+.intento__detalle { margin-top: 14px; display: grid; gap: 10px; }
+
+/* Revisión */
+.revision { background: var(--fondo); border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; border-left: 5px solid var(--borde); }
+.revision p { margin: 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+.revision--correcta { border-left-color: #34c759; }
+.revision--parcial { border-left-color: #ff9f0a; }
+.revision--incorrecta { border-left-color: #ff3b30; }
+.revision__veredicto { font-size: 0.8rem; font-weight: 700; }
+
+/* Resolver */
+.resolver { max-width: 720px; margin: 0 auto; }
+.resolver__enunciado { font-size: 1.25rem; font-weight: 700; margin: 0 0 20px; overflow-wrap: anywhere; }
+.opciones { display: grid; gap: 10px; margin-bottom: 20px; }
+.opcion {
+  text-align: left; padding: 14px 16px; font: inherit; color: var(--texto);
+  background: var(--superficie); border: 2px solid var(--borde); border-radius: 14px; cursor: pointer;
+}
+.opcion:hover:not([disabled]) { border-color: var(--rosa); }
+.opcion:focus-visible { outline: 3px solid rgba(10, 132, 255, 0.5); outline-offset: 2px; }
+.opcion[disabled] { cursor: default; }
+.opcion--correcta { border-color: #34c759; background: #e8f8ed; }
+.opcion--incorrecta { border-color: #ff3b30; background: #ffecea; }
+.respuesta-abierta { width: 100%; min-height: 120px; padding: 12px 14px; font: inherit; border: 1px solid var(--borde); border-radius: 14px; resize: vertical; margin-bottom: 14px; }
+.retro { border-radius: 16px; padding: 16px 18px; margin: 20px 0; display: grid; gap: 6px; background: var(--superficie); box-shadow: var(--sombra); }
+.retro p { margin: 0; overflow-wrap: anywhere; }
+.retro__titulo { font-size: 1.1rem; font-weight: 800; }
+.retro--correcta { border-left: 6px solid #34c759; }
+.retro--parcial { border-left: 6px solid #ff9f0a; }
+.retro--incorrecta { border-left: 6px solid #ff3b30; }
+.retro__acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.nota-final { font-size: 3rem; font-weight: 800; margin: 0; }
+.cifras { display: flex; gap: 20px; flex-wrap: wrap; margin: 8px 0 24px; color: var(--texto-suave); }
+
+/* ===== Modo contrarreloj ===== */
+.aviso { background: var(--amarillo-suave); border-radius: 12px; padding: 10px 14px; margin: 0 0 14px; font-size: 0.9rem; }
+.crono {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  background: var(--superficie); border-radius: 16px; box-shadow: var(--sombra);
+  padding: 12px 18px; margin: 0 0 22px;
+}
+.crono__reloj { display: flex; align-items: baseline; gap: 4px; min-width: 76px; }
+.crono__num { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.crono__seg { font-size: 0.75rem; color: var(--texto-suave); }
+.crono__barra { flex: 1; min-width: 140px; height: 10px; background: var(--borde); border-radius: 999px; overflow: hidden; }
+.crono__relleno { height: 100%; width: 100%; background: #34c759; transition: width 0.1s linear; }
+.crono__marcador { font-size: 0.8rem; color: var(--texto-suave); text-align: right; }
+.crono__marcador strong { display: block; font-size: 1.3rem; color: var(--texto); font-variant-numeric: tabular-nums; }
+.crono--poco .crono__num { color: var(--error); }
+.crono--poco .crono__relleno { background: var(--error); }
+.res-puntos { margin: 0 0 8px; font-size: 1.6rem; font-weight: 800; color: var(--rosa); }
+.etiqueta-modo { background: var(--amarillo-suave); border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; font-weight: 700; }

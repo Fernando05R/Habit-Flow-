@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Examen · Habit Flow</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/flashcards.css">
+  <link rel="stylesheet" href="css/cuestionarios.css">
+</head>
+<body>
+  <header id="barra"></header>
+
+  <main class="pagina">
+    <p><a class="enlace" href="cuestionarios.html">← Todos los exámenes</a></p>
+
+    <div id="no-encontrado" hidden>
+      <h1>No encontramos ese examen</h1>
+      <p class="pagina__intro">Puede que se haya eliminado o que no sea tuyo.</p>
+      <a class="boton boton--auto" href="cuestionarios.html">Ir a mis exámenes</a>
+    </div>
+
+    <section id="detalle" hidden>
+      <h1 id="examen-nombre"></h1>
+      <p class="pagina__intro" id="examen-meta"></p>
+
+      <div class="acciones">
+        <button class="boton boton--auto" id="btn-resolver" type="button">Resolver examen</button>
+        <button class="boton boton--auto boton--contorno" id="btn-contrarreloj" type="button">Modo contrarreloj</button>
+        <button class="boton boton--auto boton--contorno" id="btn-anadir" type="button">Añadir pregunta</button>
+        <button class="boton boton--auto boton--contorno" id="btn-renombrar" type="button">Cambiar nombre</button>
+        <button class="boton boton--auto boton--contorno" id="btn-eliminar" type="button">Eliminar examen</button>
+      </div>
+
+      <h2 class="subtitulo">Preguntas</h2>
+      <div id="preguntas" class="preguntas"></div>
+
+      <h2 class="subtitulo">Historial de intentos</h2>
+      <div id="intentos" class="intentos"></div>
+    </section>
+  </main>
+
+  <dialog id="dlg-renombrar" class="modal" aria-labelledby="titulo-renombrar">
+    <form id="form-renombrar" novalidate>
+      <div class="modal__cabecera">
+        <h2 id="titulo-renombrar">Cambiar nombre</h2>
+        <button type="button" class="modal__cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      </div>
+      <div id="mensaje-renombrar" class="mensaje" role="alert"></div>
+      <div class="campo">
+        <label for="nuevo-nombre">Nombre del examen</label>
+        <input id="nuevo-nombre" type="text" maxlength="60" autocomplete="off" required>
+      </div>
+      <div class="modal__acciones">
+        <button type="button" class="boton boton--auto boton--contorno" data-cerrar>Cancelar</button>
+        <button type="submit" class="boton boton--auto">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-pregunta" class="modal modal--ancho" aria-labelledby="titulo-pregunta">
+    <form id="form-pregunta" novalidate>
+      <div class="modal__cabecera">
+        <h2 id="titulo-pregunta">Pregunta</h2>
+        <button type="button" class="modal__cerrar" data-cerrar aria-label="Cerrar">✕</button>
+      </div>
+      <div id="mensaje-pregunta" class="mensaje" role="alert"></div>
+      <div id="contenedor-form"></div>
+      <div class="modal__acciones">
+        <button type="button" class="boton boton--auto boton--contorno" data-cerrar>Cancelar</button>
+        <button type="submit" class="boton boton--auto">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/examenes.js"></script>
+  <script src="js/vacios.js"></script>
+  <script src="js/examen.js"></script>
+  <script>arrancar(() => iniciarExamen());</script>
+</body>
+</html>

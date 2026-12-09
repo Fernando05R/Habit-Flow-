@@ -1,0 +1,9 @@
+# Habit Flow — solo para desarrollo.
+# Obliga al navegador a preguntar si hay version nueva de cada .js, .css y .html
+# en vez de usar la copia que tenia guardada. Si el archivo no cambio, Apache
+# responde "sin cambios" y no se vuelve a descargar: no hace la pagina mas lenta.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|html)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi perfil · Habit Flow</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/flashcards.css">
+  <link rel="stylesheet" href="css/perfil.css">
+</head>
+<body>
+  <header id="barra"></header>
+
+  <main class="pagina">
+    <div id="sin-cuenta" hidden>
+      <h1>No encontramos tu cuenta</h1>
+      <p class="pagina__intro">Vuelve a iniciar sesión para ver tu perfil.</p>
+      <a class="boton boton--auto" href="login.html">Iniciar sesión</a>
+    </div>
+
+    <section id="perfil" hidden>
+      <!-- Portada: quién eres de un vistazo -->
+      <div class="perfil__portada">
+        <div class="perfil__foto">
+          <div class="avatar avatar--grande" id="avatar" aria-hidden="true"></div>
+          <button class="perfil__cambiar-foto" id="btn-foto" type="button">Cambiar foto</button>
+          <input id="archivo-foto" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        </div>
+        <div class="perfil__identidad">
+          <h1 id="perfil-nombre"></h1>
+          <p class="perfil__correo" id="perfil-correo"></p>
+          <p class="perfil__estudios" id="perfil-estudios" hidden></p>
+          <p class="perfil__institucion" id="perfil-institucion" hidden></p>
+        </div>
+        <a class="boton boton--auto boton--contorno boton--chico perfil__ajustes" href="configuracion.html">Configuración</a>
+      </div>
+      <div id="msg-foto" class="mensaje" role="alert"></div>
+
+      <h2 class="subtitulo">Tu actividad</h2>
+      <div class="estadisticas" id="estadisticas"></div>
+
+      <h2 class="subtitulo">Tus datos</h2>
+      <form id="form-datos" class="tarjeta-ajuste" novalidate>
+        <div id="msg-datos" class="mensaje" role="alert"></div>
+
+        <div class="fila-dos">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" type="text" maxlength="40" autocomplete="given-name" required>
+          </div>
+          <div class="campo">
+            <label for="apellidos">Apellidos</label>
+            <input id="apellidos" type="text" maxlength="60" autocomplete="family-name" required>
+          </div>
+        </div>
+
+        <p class="perfil__nota">Lo de abajo es opcional. Nos sirve para que la app se parezca a lo que estudias.</p>
+
+        <div class="fila-dos">
+          <div class="campo">
+            <label for="nivel">Nivel de estudios</label>
+            <select id="nivel">
+              <option value="">Prefiero no decirlo</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="institucion">Institución</label>
+            <input id="institucion" type="text" maxlength="80" placeholder="Instituto Tecnológico de Cancún" autocomplete="organization">
+          </div>
+        </div>
+
+        <div class="campo" id="campo-carrera" hidden>
+          <label for="carrera">Carrera o especialidad</label>
+          <input id="carrera" type="text" maxlength="80" placeholder="Ingeniería en Sistemas Computacionales">
+        </div>
+
+        <div class="fila-dos">
+          <div class="campo">
+            <label for="anio">Año de ingreso</label>
+            <select id="anio">
+              <option value="">Sin especificar</option>
+            </select>
+          </div>
+          <div class="campo" id="campo-grado">
+            <label for="grado" id="etiqueta-grado">Semestre actual</label>
+            <input id="grado" type="number" min="1" step="1" inputmode="numeric" placeholder="7">
+          </div>
+        </div>
+
+        <button class="boton boton--auto" type="submit">Guardar cambios</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mazos.js"></script>
+  <script src="js/examenes.js"></script>
+  <script src="js/perfil.js"></script>
+  <script>arrancar(() => iniciarPerfil());</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relacionar columnas · Habit Flow</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/flashcards.css">
+  <link rel="stylesheet" href="css/relacionar.css">
+</head>
+<body>
+  <header id="barra"></header>
+
+  <main class="pagina">
+    <div id="sin-mazo" hidden>
+      <h1>No se puede jugar con este mazo</h1>
+      <p class="pagina__intro" id="sin-mazo-texto">El mazo no existe o no tiene suficientes tarjetas.</p>
+      <a class="boton boton--auto" href="flashcards.html">Ir a mis mazos</a>
+    </div>
+
+    <section id="juego" hidden>
+      <div class="estudio__barra">
+        <a class="boton boton--auto boton--contorno boton--chico" id="volver" href="flashcards.html">← Volver al mazo</a>
+        <h1 class="estudio__titulo" id="mazo-nombre"></h1>
+        <button type="button" class="boton boton--auto boton--contorno boton--chico" id="terminar">Terminar</button>
+      </div>
+
+      <p class="estudio__conteo" id="progreso" role="status">Ronda 1</p>
+      <div class="progreso" aria-hidden="true"><div class="progreso__barra" id="barra-progreso"></div></div>
+
+      <div class="marcador">
+        <span>Parejas <strong id="m-parejas">0</strong></span>
+        <span>Errores <strong id="m-errores">0</strong></span>
+        <span>Tiempo <strong id="m-tiempo">00:00</strong></span>
+      </div>
+
+      <div class="columnas" id="columnas">
+        <div class="columna">
+          <h2 class="columna__titulo">Preguntas</h2>
+          <div class="columna__lista" id="col-izq"></div>
+        </div>
+        <div class="columna">
+          <h2 class="columna__titulo">Respuestas</h2>
+          <div class="columna__lista" id="col-der"></div>
+        </div>
+      </div>
+
+      <div class="ronda-ok" id="ronda-ok" hidden>
+        <p class="ronda-ok__titulo" id="ronda-texto"></p>
+        <button type="button" class="boton boton--auto" id="siguiente-ronda">Siguiente ronda</button>
+      </div>
+
+      <p class="pista" id="pista">Elige una pregunta de la izquierda y luego su respuesta de la derecha.</p>
+    </section>
+
+    <section id="resumen" hidden>
+      <h1 id="resumen-titulo">¡Terminaste!</h1>
+      <p class="pagina__intro" id="resumen-texto"></p>
+      <div class="resumen__cifras" id="resumen-cifras"></div>
+      <div class="acciones">
+        <button type="button" class="boton boton--auto" id="otra-vez">Jugar otra vez</button>
+        <a class="boton boton--auto boton--contorno" id="volver-mazo" href="flashcards.html">Volver al mazo</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/mazos.js"></script>
+  <script src="js/relacionar.js"></script>
+  <script>arrancar(iniciarRelacionar);</script>
+</body>
+</html>

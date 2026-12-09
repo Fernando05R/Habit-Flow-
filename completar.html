@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Completa la palabra | Habit Flow</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/completar.css">
+</head>
+
+<body>
+
+  <header id="barra"></header>
+
+  <main class="pagina">
+
+    <!-- Paso 1: pedir el tema. Al jugar, esta parte se esconde. -->
+    <section id="configuracion">
+
+      <p><a class="enlace" href="metodos.html">← Métodos de estudio</a></p>
+
+      <h1>Completa la palabra</h1>
+
+      <p class="pagina__intro">
+        Los términos de tu tema, preguntados de tres maneras. La respuesta se
+        escribe, no se elige: el que falles regresa más adelante preguntado de
+        otra forma, hasta que te lo sepas.
+      </p>
+
+      <form id="comp-form" class="comp-panel comp-form">
+
+        <label>
+          Tema de estudio
+          <input id="tema" maxlength="100" placeholder="Ej. Protocolos de red" required>
+        </label>
+
+        <label>
+          Material de apoyo (opcional)
+          <textarea id="material" maxlength="15000" rows="4" placeholder="Escribe tus apuntes aquí"></textarea>
+        </label>
+
+        <label>
+          Subir documento (opcional)
+          <input id="archivo" type="file" accept=".pdf,.docx,.txt,.md">
+        </label>
+
+        <div class="comp-fila">
+          <label>
+            Tipo de ejercicio
+            <select id="tipo">
+              <option value="todos" selected>Los tres tipos</option>
+              <option value="palabra">Completar la palabra</option>
+              <option value="frase">Completar la frase</option>
+              <option value="concepto">Completar el concepto</option>
+            </select>
+          </label>
+
+          <label>
+            Términos
+            <select id="cantidad">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="15">15</option>
+              <option value="20">20</option>
+            </select>
+          </label>
+
+          <label>
+            Dificultad
+            <select id="dificultad">
+              <option value="facil">Fácil</option>
+              <option value="media" selected>Media</option>
+              <option value="dificil">Difícil</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="comp-nota">
+          La dificultad cambia cuántos intentos tienes, cuántas letras se tapan,
+          si la pista se ve sola y si al segundo fallo aparecen opciones de rescate.
+        </p>
+
+        <button type="submit" class="boton boton--auto" id="generar">Generar con IA</button>
+
+      </form>
+
+      <p id="estado" role="status"></p>
+
+    </section>
+
+    <!-- Paso 2: solo el juego -->
+    <section id="juego" hidden>
+
+      <p><button type="button" class="enlace enlace--boton" id="salir-partida">← Salir de la partida</button></p>
+
+      <h1 id="titulo-juego">Completa la palabra</h1>
+
+      <div class="comp-panel comp-juego" aria-live="polite">
+
+        <div class="comp-marcador">
+          <span>Dominados <strong id="dominados">0</strong> de <strong id="total-terminos">0</strong></span>
+          <span id="intentos">2 intentos</span>
+          <span><strong id="puntos">0</strong> puntos</span>
+        </div>
+
+        <div class="comp-progreso"><div id="barra-progreso" class="comp-progreso__relleno"></div></div>
+
+        <span class="comp-etiqueta" id="etiqueta-tipo">Completar la palabra</span>
+
+        <p class="comp-vuelta" id="aviso-vuelta"></p>
+
+        <h2 id="instruccion">¿Qué letras faltan?</h2>
+
+        <p class="comp-enunciado" id="enunciado"></p>
+
+        <p class="comp-pista" id="pista"></p>
+
+        <button class="enlace enlace--boton comp-verpista" id="btn-pista" type="button" hidden>Ver la pista</button>
+
+        <div id="zona-respuesta">
+          <div id="entrada" class="comp-casillas"></div>
+          <button class="boton boton--auto" id="btn-comprobar" type="button">Comprobar</button>
+        </div>
+
+        <div class="comp-opciones" id="opciones" hidden></div>
+
+        <p class="comp-respuesta" id="retroalimentacion" role="status"></p>
+
+        <button class="boton boton--auto" id="btn-siguiente" type="button" hidden>Siguiente</button>
+
+      </div>
+
+    </section>
+
+    <!-- Paso 3: el resultado -->
+    <section id="resultado" hidden>
+
+      <h1>Partida terminada</h1>
+
+      <div class="comp-panel comp-resultado">
+
+        <p id="resumen-resultado"></p>
+
+        <div class="comp-datos">
+          <div><strong id="resultado-puntos">0</strong><span>Puntos</span></div>
+          <div><strong id="resultado-terminos">0</strong><span>Términos</span></div>
+          <div><strong id="resultado-repasos">0</strong><span>Repasos</span></div>
+        </div>
+
+        <div class="comp-acciones">
+          <button class="boton boton--auto" id="btn-otro" type="button">Jugar con otro tema</button>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/completar.js"></script>
+
+  <script>
+    arrancar(iniciarCompletar);
+  </script>
+
+</body>
+</html>

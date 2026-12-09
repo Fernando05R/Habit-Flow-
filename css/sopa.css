@@ -1,0 +1,337 @@
+/* ===== Habit Flow · sopa de letras =====
+   Estructura y clases originales de la versión del equipo. Lo que cambió son
+   los colores y las medidas, para que use la paleta del proyecto
+   (variables de styles.css) en lugar de una propia. */
+
+.sopa-panel {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: clamp(16px, 3vw, 28px);
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra);
+}
+
+/* ---------- Formulario ---------- */
+.sopa-panel label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.sopa-panel input,
+.sopa-panel textarea,
+.sopa-panel select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font: inherit;
+  font-weight: 400;
+  color: var(--texto);
+  background: #fbfbfd;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-campo);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.sopa-panel textarea { resize: vertical; }
+.sopa-panel input::placeholder,
+.sopa-panel textarea::placeholder { color: #aeaeb2; }
+
+.sopa-panel input:focus,
+.sopa-panel textarea:focus,
+.sopa-panel select:focus {
+  outline: none;
+  border-color: #0a84ff;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.25);
+}
+
+/* ---------- Marcador y acciones ---------- */
+.sopa-marcador,
+.sopa-acciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sopa-marcador {
+  margin: 16px 0 10px;
+  font-size: 1rem;
+  color: var(--texto-suave);
+}
+
+.sopa-marcador strong { color: var(--texto); }
+.sopa-acciones { margin-top: 24px; }
+
+/* ---------- Barra de progreso ---------- */
+/* El <progress> se dibuja a mano: en cuanto se le toca el borde o el radio,
+   el navegador deja de pintarlo solo y hay que decirle cómo va cada parte. */
+.sopa-panel progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fondo);
+  overflow: hidden;
+}
+
+.sopa-panel progress::-webkit-progress-bar { background: var(--fondo); }
+.sopa-panel progress::-webkit-progress-value {
+  background: var(--exito);
+  border-radius: 999px;
+  transition: width 0.25s;
+}
+.sopa-panel progress::-moz-progress-bar { background: var(--exito); border-radius: 999px; }
+/* En Medio y Difícil la barra solo cuenta marcas: azul, para no sugerir que vas bien */
+.sopa-panel progress.neutro::-webkit-progress-value { background: #0a84ff; }
+.sopa-panel progress.neutro::-moz-progress-bar { background: #0a84ff; }
+
+/* ---------- Tablero ---------- */
+#tablero {
+  display: grid;
+  gap: 4px;
+  max-width: 560px;
+  margin: 24px auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#tablero button {
+  min-width: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  color: var(--texto);
+  background: #fbfbfd;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font: 600 clamp(10px, 2.8vw, 18px) var(--fuente);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+@media (hover: hover) {
+  #tablero button:hover {
+    background: var(--fondo);
+    border-color: var(--texto-suave);
+  }
+}
+
+/* La letra desde la que estás marcando una palabra */
+#tablero button.elegida {
+  color: var(--rosa-oscuro);
+  background: #ffe3e9;
+  border-color: var(--rosa);
+}
+
+/* Palabra ya encontrada */
+#tablero button.encontrada {
+  color: var(--exito);
+  background: #d9f0e0;
+  border-color: var(--exito);
+}
+
+/* Pista: parpadea en ámbar para no confundirse con los otros dos estados */
+#tablero button.pista {
+  outline: 2px solid #b8860b;
+  outline-offset: -2px;
+  animation: sopa-parpadeo 0.9s infinite alternate;
+}
+
+@keyframes sopa-parpadeo {
+  from { outline-color: #b8860b; }
+  to   { outline-color: var(--amarillo-suave); }
+}
+
+/* Quien prefiere no ver animaciones recibe un borde fijo */
+@media (prefers-reduced-motion: reduce) {
+  #tablero button.pista { animation: none; }
+}
+
+/* ---------- Lista de palabras ---------- */
+#palabras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+
+#palabras li {
+  padding: 7px 14px;
+  border-radius: var(--radio-boton);
+  color: var(--texto-suave);
+  background: var(--fondo);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+#palabras .lista-ok {
+  color: var(--exito);
+  background: #d9f0e0;
+  text-decoration: line-through;
+}
+
+/* ---------- Mensajes ---------- */
+#estado,
+#mensaje {
+  margin: 16px 0;
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  min-height: 1.2em;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 600px) {
+  .sopa-panel { margin: 16px auto; }
+  #tablero { gap: 2px; }
+  #tablero button { border-radius: 5px; }
+  .sopa-acciones button { flex: 1; }
+  #palabras li { font-size: 0.8125rem; padding: 6px 10px; }
+}
+
+/* =====================================================================
+   Sopas guardadas, editor y modos con conceptos y trampas
+   ===================================================================== */
+
+.sopa-botones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.sopa-subtitulo { margin: 32px 0 12px; font-size: 1.25rem; }
+
+/* Avisos (modo prueba, faltan tablas, salieron menos palabras...) */
+.sopa-aviso {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: var(--radio-campo);
+  background: #fff6db;
+  color: #7a5a00;
+  font-size: 0.9rem;
+}
+.sopa-aviso--error { background: #ffe5e8; color: var(--error); }
+
+/* ---------- Mis sopas ---------- */
+.sopa-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+
+.sopa-tarjeta {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra);
+}
+.sopa-tarjeta h3 { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.sopa-tarjeta__meta { margin: 0; color: var(--texto-suave); font-size: 0.85rem; }
+.sopa-tarjeta .sopa-botones { margin-top: 6px; }
+
+.sopa-vacio {
+  padding: 28px;
+  text-align: center;
+  color: var(--texto-suave);
+  border: 1px dashed var(--borde);
+  border-radius: var(--radio-tarjeta);
+}
+
+/* ---------- Editor ---------- */
+.sopa-dos { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.sopa-resumen { margin: 4px 0 14px; color: var(--texto-suave); font-size: 0.9rem; }
+
+.sopa-editor { display: grid; gap: 10px; margin-bottom: 14px; }
+
+.sopa-fila {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 2.4fr auto;
+  gap: 8px;
+  align-items: start;
+  padding: 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-campo);
+  background: var(--superficie);
+}
+.sopa-fila--trampa { background: #fbf7ff; }
+.sopa-fila--error { border-color: var(--error); box-shadow: 0 0 0 2px rgba(215, 0, 21, 0.12); }
+
+/* Dentro del editor los campos no llevan etiqueta visible: van con aria-label */
+.sopa-panel .sopa-fila input,
+.sopa-panel .sopa-fila select,
+.sopa-panel .sopa-fila textarea { padding: 9px 10px; font-size: 0.9rem; }
+.sopa-fila input { text-transform: uppercase; font-weight: 600; }
+.sopa-fila__sin-definicion { margin: 0; padding: 9px 0; color: var(--texto-suave); font-size: 0.85rem; }
+.sopa-fila__quitar {
+  width: 36px; height: 36px;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+.sopa-fila__quitar:hover { color: var(--error); border-color: var(--error); }
+.sopa-fila__error { grid-column: 1 / -1; margin: 0; color: var(--error); font-size: 0.8rem; }
+.sopa-fila__error:empty { display: none; }
+
+.sopa-errores { margin: 10px 0 0; padding-left: 18px; color: var(--error); font-size: 0.875rem; }
+.sopa-errores:empty { display: none; }
+
+/* ---------- Juego: definiciones y marcas ---------- */
+#bloque-palabras h3, #bloque-conceptos h3, #bloque-marcas h3 { margin: 18px 0 8px; font-size: 1rem; }
+
+.sopa-conceptos { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.sopa-conceptos li { line-height: 1.4; }
+
+.sopa-marcas { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.sopa-marcas li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px 5px 12px;
+  border-radius: var(--radio-boton);
+  color: #0a5bb5;
+  background: #e8f1ff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.sopa-marcas button {
+  width: 22px; height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.sopa-marcas button:hover { background: rgba(10, 91, 181, 0.15); }
+.sopa-marcas__vacio { color: var(--texto-suave); font-size: 0.875rem; }
+
+/* Marcada sin decir si está bien o mal: azul neutro, ni verde ni rojo */
+#tablero button.marcada { color: #0a5bb5; background: #e8f1ff; border-color: #0a84ff; }
+
+/* Al revisar: lo que faltó y las trampas */
+#tablero button.faltante { border: 2px dashed var(--exito); color: var(--exito); }
+#tablero button.trampa { color: #8a4bb8; background: #f5ecfb; border-color: #c9a3e6; }
+#tablero button.trampa-caida { color: #fff; background: var(--error); border-color: var(--error); }
+
+/* ---------- Resultados ---------- */
+.sopa-resultados { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--borde); }
+.sopa-resultados h2 { margin: 0 0 6px; }
+.sopa-repaso { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sopa-repaso li { display: grid; grid-template-columns: 24px 1fr; gap: 6px; font-size: 0.9rem; line-height: 1.4; }
+.sopa-repaso .ok { color: var(--exito); font-weight: 700; }
+.sopa-repaso .mal { color: var(--error); font-weight: 700; }
+
+@media (max-width: 600px) {
+  .sopa-dos { grid-template-columns: 1fr; }
+  .sopa-fila { grid-template-columns: 1fr auto; }
+  .sopa-fila > :nth-child(2), .sopa-fila > :nth-child(3) { grid-column: 1 / -1; }
+  .sopa-fila__quitar { grid-row: 1; grid-column: 2; }
+}

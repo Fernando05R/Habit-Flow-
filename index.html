@@ -1,30 +1,237 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="flow.css">
-    <title>Habit Flow</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habit Flow · Convierte cualquier tema en material de estudio</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/portada.css">
 </head>
 <body>
-    <header class="site-header">
-        <div class="logo">Habit Flow</div>
-        <nav>
-            <ul class="menu">
-                <li><a href="#">Inicio</a></li>
-                <li><a href="#">Metodos de Estudio</a></li>
-                <li><a href="#">Rutinas de Ejercicio</a></li>
-                <li><a href="#">Comunidad</a></li>
-                <li><button class="login-button">Iniciar Sesión</button></li>
-                <li><button class="signup-button">Crear Cuenta</button></li>
-            </ul>
-        </nav>
-    </header>
-    <section class="Content">
-        <h2>SUPERA TUS LÍMITES Y HAZ LA MEJOR VERSION AQUI Y AHORA</h2>
-        <p>Habit Flow te acompaña en tu rutina académica y personal: herramientas de estudio, ejercicio en casa y una comunidad que te ayuda a mantener el rumbo.</p>
-        <button class="get-started-button">Comenzar Ahora</button>
-        <button class="view-tools-button">Ver Herramientas</button>
+  <header id="barra"></header>
+
+  <main>
+    <!-- ======================= Portada ======================= -->
+    <section class="hero">
+      <div class="hero__interior">
+        <div class="hero__texto">
+          <h1 class="hero__titulo">De un tema suelto<br>a tu material de estudio.</h1>
+          <p class="hero__entrada">
+            Escribe de qué va tu examen, o pega los apuntes que te dejó el maestro.
+            Habit Flow arma tus flashcards y tus cuestionarios, y te los pone a repasar
+            de cuatro formas distintas.
+          </p>
+          <div class="hero__botones">
+            <a class="boton boton--auto" id="btn-comenzar" href="registro.html">Crear mi cuenta</a>
+            <button class="boton boton--auto boton--contorno" id="btn-probar" type="button">Probar sin cuenta</button>
+          </div>
+          <p class="hero__nota" id="hero-nota">Gratis. No necesitas instalar nada.</p>
+        </div>
+
+        <!-- La tarjeta es el producto: se puede voltear aquí mismo -->
+        <div class="hero__demo">
+          <div class="mazo-demo">
+            <span class="mazo-demo__fondo mazo-demo__fondo--tres" aria-hidden="true"></span>
+            <span class="mazo-demo__fondo mazo-demo__fondo--dos" aria-hidden="true"></span>
+            <button class="tarjeta-demo" id="tarjeta-demo" type="button" aria-pressed="false">
+              <span class="tarjeta-demo__interior">
+                <span class="tarjeta-demo__cara tarjeta-demo__cara--frente">
+                  <span class="tarjeta-demo__etiqueta">Redes de computadoras</span>
+                  <span class="tarjeta-demo__texto">¿Qué capa del modelo OSI se encarga del enrutamiento?</span>
+                </span>
+                <span class="tarjeta-demo__cara tarjeta-demo__cara--dorso">
+                  <span class="tarjeta-demo__etiqueta">Respuesta</span>
+                  <span class="tarjeta-demo__texto">La capa de red. Asigna las direcciones IP y decide por dónde viajan los paquetes.</span>
+                </span>
+              </span>
+            </button>
+          </div>
+          <p class="hero__pista" id="pista-demo">Toca la tarjeta para ver la respuesta</p>
+        </div>
+      </div>
     </section>
+
+    <!-- ======================= Cómo funciona ======================= -->
+    <section class="seccion seccion--clara" id="como-funciona">
+      <div class="contenido">
+        <h2 class="seccion__titulo">Son tres pasos</h2>
+        <ol class="pasos">
+          <li class="paso">
+            <div class="paso__dibujo">
+              <svg viewBox="0 0 100 100" role="img" aria-label="Un campo de texto donde se escribe el tema">
+                <rect x="12" y="34" width="76" height="32" rx="10" class="t-linea"/>
+                <line x1="26" y1="50" x2="52" y2="50" class="t-gris"/>
+                <line x1="60" y1="40" x2="60" y2="60" class="t-acento"/>
+              </svg>
+            </div>
+            <h3>Escribe tu tema</h3>
+            <p>Una línea basta. Si tienes apuntes o un PDF, súbelos y la IA trabaja con eso en vez de inventar.</p>
+          </li>
+          <li class="paso">
+            <div class="paso__dibujo">
+              <svg viewBox="0 0 100 100" role="img" aria-label="La inteligencia artificial genera tarjetas">
+                <rect x="20" y="40" width="34" height="44" rx="7" class="t-linea"/>
+                <rect x="38" y="30" width="34" height="44" rx="7" class="t-relleno"/>
+                <path d="M74 16 L77 26 L87 29 L77 32 L74 42 L71 32 L61 29 L71 26 Z" class="t-acento-relleno"/>
+              </svg>
+            </div>
+            <h3>La IA arma el material</h3>
+            <p>Salen tus tarjetas o tu examen, y tú decides cuántos y qué tan difíciles. Puedes editar todo antes de guardarlo.</p>
+          </li>
+          <li class="paso">
+            <div class="paso__dibujo">
+              <svg viewBox="0 0 100 100" role="img" aria-label="Repasar y avanzar">
+                <rect x="16" y="26" width="68" height="48" rx="9" class="t-linea"/>
+                <path d="M32 50 L45 62 L70 36" class="t-acento"/>
+              </svg>
+            </div>
+            <h3>Repásalo a tu modo</h3>
+            <p>Voltea tarjetas, relaciona columnas, resuelve tu examen o juégalo contra el reloj.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======================= Formas de estudiar ======================= -->
+    <section class="seccion" id="formas">
+      <div class="contenido">
+        <h2 class="seccion__titulo">Un mismo tema, siete maneras de repasarlo</h2>
+        <p class="seccion__entrada">
+          Repetir lo mismo aburre y deja de servir. Cambiar la forma de repasar te obliga a recordar
+          de otra manera, y ahí es donde de verdad se te queda.
+        </p>
+        <div class="formas">
+          <article class="forma">
+            <div class="forma__dibujo forma__dibujo--azul">
+              <svg viewBox="0 0 100 100" role="img" aria-label="Tarjeta que se voltea">
+                <rect x="18" y="28" width="64" height="44" rx="9" class="t-linea"/>
+                <path d="M36 44 A16 16 0 1 1 36 58" class="t-acento"/>
+                <path d="M30 38 L36 44 L42 40" class="t-acento"/>
+              </svg>
+            </div>
+            <h3>Tarjetas</h3>
+            <p>Pregunta de un lado, respuesta del otro. Marcas si te la supiste y al final repasas solo las que fallaste.</p>
+          </article>
+          <article class="forma">
+            <div class="forma__dibujo forma__dibujo--morado">
+              <svg viewBox="0 0 100 100" role="img" aria-label="Dos columnas que se emparejan">
+                <rect x="14" y="26" width="24" height="16" rx="5" class="t-linea"/>
+                <rect x="14" y="58" width="24" height="16" rx="5" class="t-linea"/>
+                <rect x="62" y="26" width="24" height="16" rx="5" class="t-linea"/>
+                <rect x="62" y="58" width="24" height="16" rx="5" class="t-linea"/>
+                <path d="M38 34 L62 66" class="t-acento"/>
+                <path d="M38 66 L62 34" class="t-gris"/>
+              </svg>
+            </div>
+            <h3>Relacionar columnas</h3>
+            <p>Empareja cada pregunta con su respuesta. Lleva la cuenta de errores y tiempo.</p>
+          </article>
+          <article class="forma">
+            <div class="forma__dibujo forma__dibujo--amarillo">
+              <svg viewBox="0 0 100 100" role="img" aria-label="Examen de opción múltiple">
+                <circle cx="26" cy="32" r="7" class="t-linea"/>
+                <circle cx="26" cy="54" r="7" class="t-acento-relleno"/>
+                <circle cx="26" cy="76" r="7" class="t-linea"/>
+                <line x1="42" y1="32" x2="84" y2="32" class="t-gris"/>
+                <line x1="42" y1="54" x2="84" y2="54" class="t-linea-corta"/>
+                <line x1="42" y1="76" x2="72" y2="76" class="t-gris"/>
+              </svg>
+            </div>
+            <h3>Examen</h3>
+            <p>Opción múltiple y preguntas abiertas que la IA te califica, con calificación del 0 al 10.</p>
+          </article>
+          <article class="forma">
+            <div class="forma__dibujo forma__dibujo--rosa">
+              <svg viewBox="0 0 100 100" role="img" aria-label="Cronómetro">
+                <circle cx="50" cy="56" r="28" class="t-linea"/>
+                <line x1="42" y1="18" x2="58" y2="18" class="t-linea-corta"/>
+                <line x1="50" y1="28" x2="50" y2="18" class="t-linea-corta"/>
+                <path d="M50 56 L50 38" class="t-acento"/>
+                <path d="M50 56 L64 62" class="t-acento"/>
+              </svg>
+            </div>
+            <h3>Contrarreloj</h3>
+            <p>Veinte segundos por pregunta y más puntos entre más rápido contestes.</p>
+          </article>
+          <article class="forma">
+            <div class="forma__dibujo forma__dibujo--verde">
+              <svg viewBox="0 0 100 100" role="img" aria-label="Cuadrícula de letras con una palabra marcada">
+                <rect x="16" y="22" width="68" height="56" rx="9" class="t-linea"/>
+                <line x1="16" y1="40" x2="84" y2="40" class="t-gris"/>
+                <line x1="16" y1="60" x2="84" y2="60" class="t-gris"/>
+                <line x1="39" y1="22" x2="39" y2="78" class="t-gris"/>
+                <line x1="61" y1="22" x2="61" y2="78" class="t-gris"/>
+                <path d="M24 50 H76" class="t-acento"/>
+              </svg>
+            </div>
+            <h3>Sopa de letras</h3>
+            <p>Encuentra los términos del tema escondidos en la cuadrícula, contra reloj y con pistas.</p>
+          </article>
+          <article class="forma">
+            <div class="forma__dibujo forma__dibujo--morado">
+              <svg viewBox="0 0 100 100" role="img" aria-label="Dos cartas boca abajo y una descubierta">
+                <rect x="14" y="26" width="32" height="44" rx="6" class="t-linea"/>
+                <rect x="54" y="26" width="32" height="44" rx="6" class="t-acento-relleno"/>
+                <line x1="20" y1="40" x2="40" y2="40" class="t-gris"/>
+                <line x1="20" y1="50" x2="40" y2="50" class="t-gris"/>
+                <line x1="20" y1="60" x2="34" y2="60" class="t-gris"/>
+              </svg>
+            </div>
+            <h3>Memorama</h3>
+            <p>Empareja cada concepto con su definición volteando cartas de dos en dos.</p>
+          </article>
+          <article class="forma">
+            <div class="forma__dibujo forma__dibujo--ambar">
+              <svg viewBox="0 0 100 100" role="img" aria-label="Palabra con letras faltantes">
+                <line x1="18" y1="62" x2="30" y2="62" class="t-linea"/>
+                <line x1="38" y1="62" x2="50" y2="62" class="t-acento"/>
+                <line x1="58" y1="62" x2="70" y2="62" class="t-linea"/>
+                <line x1="78" y1="62" x2="86" y2="62" class="t-linea"/>
+                <text x="24" y="54" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">R</text>
+                <text x="64" y="54" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">T</text>
+              </svg>
+            </div>
+            <h3>Completa la palabra</h3>
+            <p>Adivina el término que falta, con letras tapadas o dentro de una oración.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= Métodos de estudio ======================= -->
+    <section class="seccion seccion--clara" id="seccion-metodos">
+      <div class="contenido">
+        <h2 class="seccion__titulo">Métodos de estudio</h2>
+        <p class="seccion__entrada seccion__entrada--centro">Elige cómo quieres estudiar hoy. Todos parten del mismo tema o de tus apuntes.</p>
+        <div class="metodos" id="metodos"></div>
+      </div>
+    </section>
+
+    <!-- ======================= Cierre ======================= -->
+    <section class="cierre">
+      <div class="contenido cierre__interior">
+        <h2 class="cierre__titulo" id="cierre-titulo">Pruébalo con el tema que estés llevando ahorita</h2>
+        <p class="cierre__texto" id="cierre-texto">Crea un mazo de cinco tarjetas sin registrarte. Si te sirve, tu cuenta guarda lo que ya hiciste.</p>
+        <div class="hero__botones">
+          <button class="boton boton--auto" id="btn-probar-pie" type="button">Probar sin cuenta</button>
+          <a class="boton boton--auto boton--contorno boton--claro" id="btn-cuenta-pie" href="registro.html">Crear mi cuenta</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenido pie__interior">
+      <span class="marca">HABIT FLOW</span>
+      <span class="pie__texto">Proyecto escolar de herramientas de estudio para estudiantes universitarios.</span>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/metodos.js"></script>
+  <script src="js/portada.js"></script>
+  <script>pintarBarra(); iniciarPortada(); iniciarTarjetaDemo(); pintarMetodos("metodos");</script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+# Dependencias: se reinstalan con "npm install", no se suben
+node_modules/
+
+# Claves privadas de los proveedores de IA. NUNCA se suben:
+# quien las vea puede gastar la cuota contratada.
+.env
+server/.env
+*.env.local
+
+# Basura de los sistemas operativos y los editores
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+npm-debug.log*
+uploads/
